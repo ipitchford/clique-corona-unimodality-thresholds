@@ -1,0 +1,345 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=26mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,microtype,booktabs,xcolor,graphicx}
+\usepackage[colorlinks=true,linkcolor=teal!55!black,citecolor=teal!55!black,urlcolor=teal!55!black]{hyperref}
+\usepackage{xurl}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\var}{\operatorname{Var}}
+\newcommand{\ind}{\mathcal I}
+\title{How large must the private cliques be?\\[2pt]
+\large Sharp orders for unimodality and log-concavity of clique corona independence polynomials}
+\author{Anonymous}
+\date{November 2026\\ DOI 10.5281/zenodo.24733843}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Attach a private clique of order $p$ to every vertex of an $n$-vertex graph $G$. The resulting clique corona $G\circ K_p$ is a well-covered graph, and Hoang, Levit, Mandrescu and Pham proved that its independent-set counts are unimodal once $p\ge2$ and $(p+1)(p+2)\ge n+1$ and log-concave once $p\ge n^2/[4(n+1)]$. They asked which conditions guarantee these properties. We answer the extremal version of the question for clique coronas: over all $n$-vertex bases, the least clique order that forces unimodality is of order $n^{1/3}$, and the least that forces log-concavity is of order $n^{1/2}$. Both orders come from one statement about the activity-weighted counts $s_kz^k$: at activity $z>0$ the critical base order is, up to absolute factors, $H(p,z)=p^2(1+pz)^2/(pz)$. The upper bound uses a second-difference estimate for averages over random induced subgraphs. The lower bound uses connected cographs, joins of disjoint unions of cliques whose two parts have equal partition functions but different mean occupancies. We also show that at activity $z$ there are at most about $pn/(2H)$ strict peaks, that the number of well-separated peaks is unbounded for every fixed $p$, and we report exact integer checks, including a 1{,}968-vertex base whose leaf corona is not unimodal.
+\end{abstract}
+
+\section{Introduction}
+
+This section states the problem, recalls what was known, and summarises the new results.
+
+\paragraph{The objects.} For a finite simple graph $G$ let $\ind(G)$ be the family of its independent vertex sets and
+\[
+I(G;x)=\sum_{S\in\ind(G)}x^{|S|}
+\]
+its independence polynomial; the coefficient of $x^k$ counts independent sets of size $k$. Physicists know $I(G;z)$ as the partition function of the hard-core gas at activity $z$. The \emph{clique corona} $G\circ K_p$ attaches to each vertex $v$ of $G$ its own copy of the complete graph $K_p$ and joins $v$ to every vertex of that copy. We call $v$ together with its private clique the \emph{fibre} of $v$. An independent set of $G\circ K_p$ meets each fibre at most once, so it has at most $n=|V(G)|$ elements, and every size from $0$ to $n$ occurs. We write
+\[
+I(G\circ K_p;x)=\sum_{k=0}^n s_kx^k,\qquad s_k>0\quad(0\le k\le n).
+\]
+A finite real sequence $(u_k)$ is \emph{unimodal} if it weakly increases up to some index and weakly decreases afterwards. A positive sequence is \emph{log-concave} if $u_k^2\ge u_{k-1}u_{k+1}$ at every interior index; log-concavity implies unimodality. For an activity $z>0$ we call $(s_kz^k)_{k=0}^n$ the \emph{tilted sequence}. Up to a constant factor it is the size distribution of a random independent set drawn with probability proportional to $z^{|S|}$.
+
+\paragraph{Why the question arises.} Whether independence polynomials are unimodal is a long-standing question. Alavi, Malde, Schwenk and Erd\H{o}s showed that in general the coefficients can be ordered arbitrarily, and asked whether trees always give unimodal sequences \cite{survey}. Well-covered graphs, in which all maximal independent sets have the same size, seemed better behaved. Clique coronas are the basic examples: every $G\circ K_p$ is well-covered, and in fact lies in the class $\mathbf W_p$ of Staples \cite{unim,lc}. Levit and Mandrescu conjectured that every leaf corona $G\circ K_1$ is unimodal \cite[Conjecture~3.3]{survey}; this is known when the base has independence number at most $8$ \cite{survey}. In July 2026 Baker announced a $4{,}074$-vertex counterexample to the related conjecture that every very well-covered graph is unimodal \cite{baker}. His graph is a leaf corona, so it also refutes Conjecture~3.3. Its base is the join of $588$ isolated vertices with a disjoint union of cliques. So for $p=1$ unimodality can fail, while for large $p$ it cannot. The natural extremal question is how large $p$ must be, as a function of $n$.
+
+\paragraph{What was known.} Hoang, Levit, Mandrescu and Pham proved that $I(G\circ K_p;x)$ is unimodal for every $n$-vertex base whenever $p\ge2$ and $(p+1)(p+2)\ge n+1$ \cite[Theorem~4.2(v)]{unim}. They also proved that it is log-concave whenever $p\ge n^2/[4(n+1)]$ \cite[Corollary~3.10]{lc}. These conditions require $p$ of order $n^{1/2}$ and $n$ respectively. Their Problem~4.1 asks what conditions on a $\mathbf W_p$ graph guarantee log-concavity or unimodality \cite{lc}. Pereyra proposed a proof of their conjecture on $2$-quasi-regularisability and gave further coefficient criteria for $\mathbf W_p$ graphs \cite{pereyra}. For special bases more is known. If $I(G;x)$ is log-concave then so is $I(G\circ K_p;x)$ for every $p$ \cite{zhu}. Levit proved strict log-concavity for every forest base and every $p\ge1$ \cite{forest}. When the order of the graph is not tied to its independence number, much freer behaviour is possible. Cutler and Pebody proved the Roller-Coaster Conjecture of Michael and Traves for well-covered graphs \cite{cutler}, and the Metriq PRISM preprint \cite{prism} proposes a weighted analogue for connected $\mathbf W_p$ graphs. In those constructions the graph order is free. A clique corona has order exactly $(p+1)n$ and independence number exactly $n$, and this rigidity is what makes a sharp threshold possible.
+
+\paragraph{What is new.} For each property let $T(n)$ be the least positive integer $P$ such that $G\circ K_p$ has the property for every $p\ge P$ and every base $G$ of order $n$. Write $U(n)$ for unimodality and $L(n)$ for log-concavity. We prove
+\[
+\boxed{\;U(n)=\Theta(n^{1/3}),\qquad L(n)=\Theta(n^{1/2}),\;}
+\]
+with explicit constants (Corollary~\ref{cor:thresholds}). The lower orders remain true when the bases are restricted to connected cographs, the graphs built from single vertices by disjoint union and join. Both statements follow from one theorem about tilted sequences.
+
+\begin{theorem}\label{thm:main}
+For integers $p\ge1$ and real $z>0$ put
+\[
+r=pz,\qquad b=\frac{r}{1+r},\qquad h=1-b,\qquad
+H(p,z)=\frac{p^2}{bh}=\frac{p^2(1+pz)^2}{pz}.
+\]
+\begin{enumerate}
+\item[(i)] If $n\le(1+1/p)H(p,z)$, then the tilted sequence $(s_kz^k)_{k=0}^n$ of $G\circ K_p$ is unimodal for every base $G$ of order $n$.
+\item[(ii)] If $n\ge2^{20}H(p,z)$, then some connected cograph $G$ of order exactly $n$ gives a tilted sequence that is not unimodal.
+\end{enumerate}
+\end{theorem}
+
+At $z=1$ one has $H=p(p+1)^2$. Over all activities $H$ is smallest at $z=1/p$, where $H=4p^2$. A positive sequence is log-concave exactly when all of its tilts are unimodal (Lemma~\ref{lem:tilt}). This is why unimodality sees the order $p^3$ and log-concavity the order $p^2$. The constant $2^{20}$ is not optimised. The smallest failures found by exact computation in a screened family (Section~\ref{sec:computations}) lie between about $300H$ and $510H$ at $z=1$, and at $z=1$ the argument of Theorem~\ref{thm:main}(i) gives the sharper upper condition $n\le4p(p+1)^2$ of Corollary~\ref{cor:thresholds}(a).
+
+\begin{corollary}\label{cor:thresholds}
+Let $G$ range over all graphs of order $n$.
+\begin{enumerate}
+\item[(a)] If $n\le4p(p+1)^2$, every $G\circ K_p$ has unimodal coefficients. If $n\ge2^{20}p(p+1)^2$, some connected cograph $G$ gives non-unimodal coefficients.
+\item[(b)] If $n^2\le16p(p+1)(n+1)$ (in particular if $n\le16p^2$), every $G\circ K_p$ has log-concave coefficients. If $n\ge2^{22}p^2$, some connected cograph $G$ gives coefficients that are not log-concave.
+\item[(c)] Consequently, for $n\ge2^{22}$,
+\[
+(n/2^{22})^{1/3}<U(n)\le\lceil (n/4)^{1/3}\rceil,\qquad
+(n/2^{22})^{1/2}<L(n)\le\lceil \sqrt n/4\rceil .
+\]
+\end{enumerate}
+\end{corollary}
+
+For comparison, the earlier sufficient conditions need $p\approx\sqrt n$ for unimodality and $p\approx n/4$ for log-concavity. Part (a) replaces the condition $(p+1)(p+2)\ge n+1$ by $4p(p+1)^2\ge n$, and part (b) replaces the condition $4p(n+1)\ge n^2$ by $16p(p+1)(n+1)\ge n^2$.
+
+We also describe the shape of the sequence when it fails to be unimodal.
+
+\begin{proposition}\label{prop:window}
+At every activity $z>0$, every strict local maximum of $(s_kz^k)$ lies in an open interval of length $(n+1)bh/p+1$. Hence there are at most $p(n+1)/(2H)+3/2$ strict local maxima; at $z=1$ this is $(n+1)/[2(p+1)^2]+3/2$.
+\end{proposition}
+
+\begin{corollary}\label{cor:peaks}
+For every fixed $p\ge1$ and $\ell\ge2$ there are connected cograph bases, of orders $n=\tfrac52(p+1)\ell(\ell-1)m$ for all large $m$, whose unweighted corona sequence has $\ell$ local maxima separated by coefficients smaller by a factor $\exp(-cn)$, where $c=c(p,\ell)>0$.
+\end{corollary}
+
+For connected $\mathbf W_p$ graphs of independence number $q$ and unrestricted order, the PRISM preprint reports up to $\lceil(\lfloor q/(p+1)\rfloor+1)/2\rceil$ strict peaks and non-unimodality already at $q=2(p+1)$ \cite[Corollaries~5.1 and~5.3]{prism}. Fixing the order at $(p+1)q$, as a corona does, raises the least failing $q$ to order $p^3$ and lowers the peak bound by a factor of about $p+1$.
+
+\paragraph{Method in one paragraph.} The count $s_k$ is $\binom nkp^k$ times an average $F_k$, over the $k$-subsets $T$ of the base, of a weighted count of independent sets inside $T$ (equation \eqref{eq:F}). The first differences of $F_k$ give the known ratio bounds. The new ingredient is a bound on the second difference (Lemma~\ref{lem:F}): the curvature of $F$ never exceeds $1/[4p(p+1)]$, while the binomial factor has curvature $(n+1)/[k(n-k)]$. Comparing the two gives log-concavity wherever it matters. For the lower bound we take a join of two disjoint unions of cliques. Its independence polynomial is the sum of two products of linear factors, so the tilted sequence is a mixture of two sums of independent Bernoulli variables. Choosing clique sizes so that both parts have the same partition function at activity $z$, but different mean sizes, gives two separated humps once $n\ge 2^{20}H$.
+
+\paragraph{Roadmap.} Section~\ref{sec:prelim} fixes notation and records three elementary facts. Section~\ref{sec:upper} proves the upper bounds: Theorem~\ref{thm:main}(i), Corollary~\ref{cor:thresholds}(a,b) and Proposition~\ref{prop:window}. Section~\ref{sec:lower} proves Theorem~\ref{thm:main}(ii) and the lower halves of Corollary~\ref{cor:thresholds}. Section~\ref{sec:peaks} proves Corollary~\ref{cor:peaks}. Section~\ref{sec:computations} reports exact computations. Section~\ref{sec:scope} discusses fixed bases, a translation identity, and open problems.
+
+\section{Notation and three elementary facts}\label{sec:prelim}
+
+This section sets out the averaging identity behind the upper bound and two facts about unimodality used throughout.
+
+Throughout, $G$ has vertex set $[n]=\{1,\dots,n\}$, $p\ge1$ is an integer and $q=1/p$. Let $\mathcal D\subseteq 2^{[n]}$ be a \emph{hereditary} family, that is, closed under taking subsets and containing $\emptyset$. For $T\subseteq[n]$ put
+\[
+f(T)=\sum_{S\in\mathcal D,\ S\subseteq T}q^{|S|},\qquad F_k=\binom nk^{-1}\sum_{|T|=k}f(T)\quad(0\le k\le n).
+\]
+So $F_k$ is the average of $f$ over $k$-subsets, and $F_0=1$.
+
+\paragraph{The averaging identity.} Take $\mathcal D=\ind(G)$. An independent set of $G\circ K_p$ of size $k$ is determined by the set $T$ of $k$ fibres it meets, the set $S\subseteq T$ of fibres where it uses the base vertex (so $S\in\ind(G)$), and one of $p$ clique vertices in each fibre of $T\setminus S$. Summing over $T$ and then over $S$ gives
+\begin{equation}\label{eq:F}
+s_k=\sum_{|T|=k}\ \sum_{S\in\ind(G),\,S\subseteq T}p^{k-|S|}=\binom nkp^kF_k .
+\end{equation}
+Summing over $S$ first gives the familiar forms $s_k=\sum_j\binom{n-j}{k-j}p^{k-j}i_j(G)$, where $i_j(G)$ counts independent $j$-sets of $G$ \cite[Corollary~3.6]{unim}, and
+\begin{equation}\label{eq:corona}
+I(G\circ K_p;x)=(1+px)^n\,I\!\left(G;\frac{x}{1+px}\right),
+\end{equation}
+which is the special case of complete attached graphs in the general corona formula \cite[Theorem~3.1(iii)]{survey}.
+
+\begin{lemma}\label{lem:tilt}
+A positive sequence $(u_k)_{k=0}^n$ is log-concave if and only if $(u_kz^k)$ is unimodal for every $z>0$.
+\end{lemma}
+\begin{proof}
+If $(u_k)$ is log-concave, the ratios $u_k/u_{k-1}$ are nonincreasing, and so are the ratios $zu_k/u_{k-1}$ of every tilt; a positive sequence with nonincreasing ratios is unimodal. Conversely, suppose $u_k^2<u_{k-1}u_{k+1}$ for some $1\le k\le n-1$, that is, $u_k/u_{k+1}<u_{k-1}/u_k$. For any $z$ strictly between these two numbers, $zu_{k+1}>u_k$ and $zu_k<u_{k-1}$, so $u_kz^k$ is a strict local minimum of the tilt, which is therefore not unimodal.
+\end{proof}
+
+\begin{lemma}\label{lem:window}
+If $(u_k)$ is a nonnegative unimodal sequence (extended by zero outside its range) and $w\ge1$, the window sums $U_k=\sum_{i=k}^{k+w-1}u_i$ form a unimodal sequence. Consequently, if three integer intervals of equal length $J_1<J_2<J_3$ (in left-to-right order) satisfy $\sum_{J_2}u<\min(\sum_{J_1}u,\sum_{J_3}u)$, then $(u_k)$ is not unimodal.
+\end{lemma}
+\begin{proof}
+Let $M$ be a mode. The difference $U_{k+1}-U_k=u_{k+w}-u_k$ is nonnegative while $k+w\le M$, nonpositive once $k\ge M$, and nonincreasing in $k$ while $k<M<k+w$, because then $u_{k+w}$ is nonincreasing and $u_k$ is nondecreasing in $k$. So the differences change sign at most once, from $\ge0$ to $\le0$.
+\end{proof}
+
+\section{Upper bounds}\label{sec:upper}
+
+This section proves that large private cliques force unimodality and log-concavity. The key estimate controls the second differences of $F_k$.
+
+\begin{lemma}\label{lem:F}
+For every hereditary family $\mathcal D$ and $0\le k<n$,
+\begin{equation}\label{eq:first}
+0\le F_{k+1}-F_k\le qF_k .
+\end{equation}
+For $0\le k\le n-2$,
+\begin{equation}\label{eq:second}
+0\le F_{k+2}-2F_{k+1}+F_k\le q\,(F_{k+1}-F_k),\qquad
+\frac{F_kF_{k+2}}{F_{k+1}^2}\le1+\frac{1}{4p(p+1)}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Choose a uniformly random $k$-set $T$, and then distinct $u,v\notin T$ uniformly in order. Then $T+u$ is a uniform $(k+1)$-set and $T+u+v$ a uniform $(k+2)$-set, so $\mathbb E f(T)=F_k$, $\mathbb E f(T+u)=\mathbb E f(T+v)=F_{k+1}$ and $\mathbb Ef(T+u+v)=F_{k+2}$. The increment $f(T+u)-f(T)$ is the weight of the sets $S\in\mathcal D$ with $u\in S\subseteq T+u$. The map $S\mapsto S-u$ sends them injectively into the sets counted by $f(T)$, because $\mathcal D$ is hereditary, and divides the weight by $p$. Hence $0\le f(T+u)-f(T)\le qf(T)$, and taking expectations gives \eqref{eq:first}. Similarly, the mixed difference
+\[
+f(T+u+v)-f(T+u)-f(T+v)+f(T)
+\]
+is the weight of the sets $S\in\mathcal D$ with $\{u,v\}\subseteq S\subseteq T+u+v$, and $S\mapsto S-v$ sends them injectively, with weight divided by $p$, into the sets counted by $f(T+u)-f(T)$. Taking expectations gives the first part of \eqref{eq:second}. For the ratio put $d=(F_{k+1}-F_k)/F_k\in[0,q]$. Then $F_{k+2}\le F_k(1+2d+qd)$, so
+\[
+\frac{F_kF_{k+2}}{F_{k+1}^2}\le\frac{1+2d+qd}{(1+d)^2}=1+\frac{d(q-d)}{(1+d)^2}.
+\]
+On $[0,q]$ the last fraction is largest at $d=q/(q+2)$, where it equals $q^2/[4(1+q)]=1/[4p(p+1)]$.
+\end{proof}
+
+\begin{remark}
+At $z=1$, \eqref{eq:F} and \eqref{eq:first} say $p(n-k)s_k\le(k+1)s_{k+1}\le(p+1)(n-k)s_k$. This is \cite[Theorem~4.2(iii)]{unim}, stated there for $p\ge2$, and the monotonicity of $F_k$ is the standard double-counting inequality for $\mathbf W_p$ graphs \cite{prism,pereyra}. The second-difference bound \eqref{eq:second} is the new ingredient.
+\end{remark}
+
+\paragraph{Local log-concavity.} For $1\le j\le n-1$ the binomial factor has curvature
+\[
+\frac{\binom nj^2}{\binom n{j-1}\binom n{j+1}}=\frac{(n-j+1)(j+1)}{j(n-j)}=1+\frac{n+1}{j(n-j)} .
+\]
+By \eqref{eq:F} the powers of $p$ cancel in $s_j^2/(s_{j-1}s_{j+1})$, so Lemma~\ref{lem:F} gives $s_j^2\ge s_{j-1}s_{j+1}$ whenever
+\begin{equation}\label{eq:local}
+j(n-j)\le4p(p+1)(n+1).
+\end{equation}
+Since $j(n-j)\le n^2/4$, the whole sequence is log-concave when $n^2\le16p(p+1)(n+1)$. This proves the first half of Corollary~\ref{cor:thresholds}(b).
+
+\paragraph{Where the ratios cross one.} Fix $z>0$ and let $R_j=s_jz^j/(s_{j-1}z^{j-1})$ for $1\le j\le n$. By \eqref{eq:F} and \eqref{eq:first},
+\begin{equation}\label{eq:ratio}
+r\,\frac{n-j+1}{j}\le R_j\le r(1+q)\,\frac{n-j+1}{j}.
+\end{equation}
+Put $r'=r(1+q)$ and $b'=r'/(1+r')$. Then $R_j\ge1$ for $j\le b(n+1)$ and $R_j\le1$ for $j\ge b'(n+1)$. Since $r'\le 2r$, we have $b'\le 2r/(1+2r)\le 2b$. Also
+\begin{equation}\label{eq:width}
+b'-b=\frac{r'-r}{(1+r)(1+r')}\le\frac{r}{p(1+r)^2}=\frac{bh}{p}.
+\end{equation}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}(i)]
+Call $j$ \emph{intermediate} if $b(n+1)<j<b'(n+1)$ and $j\le n-1$. For such $j$ we have $n-j<h(n+1)$ and $j<2b(n+1)$. If $r\ge1$ then $2b\ge1$, and $j(n-j)\le n\,h(n+1)\le2n(n+1)bh$. If $r\le1$ then $2h\ge1$, and $j(n-j)\le 2b(n+1)n\le4n(n+1)bh$. In both cases $j(n-j)\le4n(n+1)bh$. The hypothesis $n\le(1+q)H=p(p+1)/(bh)$ turns this into \eqref{eq:local}, so $R_{j+1}\le R_j$ at every intermediate $j$. Now let $j_0$ be the least index with $R_{j_0}<1$, if there is one. Then $j_0>b(n+1)$. Every later ratio is at most $1$: up to $b'(n+1)$ because the ratios are nonincreasing on the intermediate range, and beyond it by \eqref{eq:ratio}. So the tilted sequence increases weakly up to $j_0-1$ and decreases weakly afterwards.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:thresholds}(a), upper half]
+At $z=1$ we have $r=p$, $b=p/(p+1)$ and $h=1/(p+1)$. If $j>b(n+1)$ then $n-j<(n+1)/(p+1)$, so $j(n-j)\le n(n+1)/(p+1)$, and \eqref{eq:local} holds when $n\le4p(p+1)^2$. Hence $R_{j+1}\le R_j$ for all $j>b(n+1)$, while $R_j\ge1$ for $j\le b(n+1)$, and the sequence is unimodal.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{prop:window}]
+If $k$ is a strict local maximum of the tilted sequence, then $R_k>1$ (when $k\ge1$) and $R_{k+1}<1$ (when $k\le n-1$). By \eqref{eq:ratio} the first forces $k<b'(n+1)$ and the second forces $k>b(n+1)-1$; at the ends of the range the corresponding condition is vacuous and the stated inequality holds trivially. So all strict local maxima lie in the open interval $(b(n+1)-1,\,b'(n+1))$, of length $(b'-b)(n+1)+1\le(n+1)bh/p+1$ by \eqref{eq:width}. Two strict local maxima are at least two apart, which gives the count. At $z=1$, $bh/p=1/(p+1)^2$.
+\end{proof}
+
+At $z=1$ the window statement is equivalent to the monotone initial and final segments in \cite[Theorem~4.2(iv)]{unim}, which is stated there for $p\ge2$. The proofs in this section use only that $\ind(G)$ is hereditary, so they apply verbatim to $\binom nkp^kF_k$ for any hereditary family $\mathcal D$.
+
+\section{The lower bound: two humps of equal weight}\label{sec:lower}
+
+This section proves Theorem~\ref{thm:main}(ii). We build a base whose tilted sequence is, up to a negligible error, a mixture of two sums of independent Bernoulli variables. The two components have comparable weights and means that differ by many standard deviations.
+
+\paragraph{Probability language.} A polynomial $P$ with nonnegative coefficients defines the probability law $k\mapsto[x^k]P(x)\,z^k/P(z)$ on ranks. For a product of linear factors $\prod(1+c_ix)$ this is the law of a sum of independent Bernoulli variables with success probabilities $c_iz/(1+c_iz)$. We use the sizes
+\[
+a=\frac{1+pz}{z}=\frac pb\ \ (\ge p\ge1),\qquad t(x)=\frac{x}{1+px},\qquad t(z)=\frac1a .
+\]
+By \eqref{eq:corona}, a clique $K_d$ of the base turns into the factor $(1+px)(1+d\,t(x))=1+(p+d)x$, whose success probability at activity $z$ is
+\begin{equation}\label{eq:succ}
+\frac{(p+d)z}{1+(p+d)z}=b+h\,\frac{d}{a+d}.
+\end{equation}
+An ordinary factor $1+px$ has success probability $b$. Every success probability is at least $b$, so every factor has variance at most $h$.
+
+\paragraph{Balancing two partition functions.} Let $A=\lceil a\rceil$, $\lambda=A/a\in[1,2)$ and $\omega=(1+\lambda)^2\in[4,9)$. Put $D_0=\lfloor a(\omega-1)\rfloor$ and $D_1=D_0+1$. Since $a\ge1$ and $\omega-1\ge3$, $D_0\ge3$.
+
+\begin{lemma}\label{lem:balance}
+For every $m\ge1$ there are integers $d_1,\dots,d_m\in\{D_0,D_1\}$ with
+\[
+\tfrac45\,\omega^m\le\prod_{i=1}^m\Bigl(1+\frac{d_i}{a}\Bigr)\le\omega^m .
+\]
+\end{lemma}
+\begin{proof}
+Let $P_i$ be the product with $i$ factors $D_1$ and $m-i$ factors $D_0$. Then $P_0\le\omega^m\le P_m$, and $P_{i+1}/P_i=1+1/(a+D_0)\le5/4$ because $a+D_0\ge4$. The largest $P_i$ not exceeding $\omega^m$ is therefore at least $\tfrac45\omega^m$.
+\end{proof}
+
+\paragraph{The base graph.} Assume $n\ge2^{20}H$ and let $m=\lfloor n/(14a)\rfloor$. Since $n/a\ge2^{20}H/a=2^{20}p/h\ge2^{20}$, we have $m\ge n/(15a)$ and $m\ge2^{16}$. Choose $d_1,\dots,d_m$ by Lemma~\ref{lem:balance}. Let $G$ be the join of three parts: $2mK_A$ (that is, $2m$ disjoint copies of $K_A$), the disjoint union $K_{d_1}\sqcup\dots\sqcup K_{d_m}$, and a clique $K_s$ that brings the order to exactly $n$. The first two parts have at most $2m\cdot 2a+m\,(a(\omega-1)+1)\le13am\le\tfrac{13}{14}n$ vertices, using $A\le 2a$ and $a\ge1$, so $s\ge n/14>0$. As a join of at least two nonempty graphs, $G$ is a connected cograph of order $n$.
+
+An independent set of a join lies inside one of its parts, so $I(G;y)=(1+Ay)^{2m}+\prod_i(1+d_iy)+sy-1$. With $B(x)=(1+px)^n$, \eqref{eq:corona} gives
+\begin{equation}\label{eq:phase}
+I(G\circ K_p;x)=B(x)\bigl(1+At(x)\bigr)^{2m}+B(x)\prod_{i=1}^m\bigl(1+d_it(x)\bigr)+B(x)\bigl(s\,t(x)-1\bigr).
+\end{equation}
+The first two terms are products of $n$ linear factors. Let $X_1$ and $X_2$ be the corresponding Bernoulli sums at activity $z$, with means $\mu_1,\mu_2$.
+
+\paragraph{Separation and spread.} By \eqref{eq:succ}, $\mu_1=nb+2mh\,\lambda/(1+\lambda)$. Each $d_i\le a(\omega-1)+1$, so $d_i/(a+d_i)=1-a/(a+d_i)\le1-1/(\omega+1)$, and $\mu_2\le nb+mh\,(1-1/(\omega+1))$. Hence
+\[
+\mu_1-\mu_2\ge mh\,\phi(\lambda),\qquad \phi(\lambda)=\frac{2\lambda}{1+\lambda}-1+\frac{1}{(1+\lambda)^2+1}.
+\]
+With $u=1+\lambda\in[2,3]$, $\phi=1-2/u+1/(u^2+1)$ and $\phi'(u)=2/u^2-2u/(u^2+1)^2\ge 2/9-4/25>0$, so $\phi\ge\phi(2)=1/5$. Writing $D=\mu_1-\mu_2$, we get
+\begin{equation}\label{eq:signal}
+D\ge\frac{mh}5\ge\frac{nh}{75a}=\frac{nbh}{75p}.
+\end{equation}
+Each $X_i$ has $n$ factors, at most $2m$ of them replaced, so $\var X_i\le nbh+2mh$. As $2m\le n/(7a)=nb/(7p)$, both variances are at most $V=\tfrac87nbh$. Therefore
+\[
+K:=\frac{D^2}{V}\ge\frac{7nbh}{45000\,p^2}=\frac{7n}{45000\,H}\ge\frac{7\cdot2^{20}}{45000}>163,
+\qquad D\ge\frac{2^{20}p}{75}>21 .
+\]
+
+\paragraph{The mixture.} Divide the tilted coefficient sequence of \eqref{eq:phase} by $B(z)\omega^m$; note $B(z)(1+A/a)^{2m}=B(z)\omega^m$. The result is the law of $X_1$, plus $c$ times the law of $X_2$ with $c\in[\tfrac45,1]$ by Lemma~\ref{lem:balance}, plus a signed sequence $\nu$. Since $B$ and $Bt=x(1+px)^{n-1}$ have nonnegative coefficients and $s/a\le n/a<14(m+1)$,
+\[
+\sum_k|\nu_k|\le\frac{1+s/a}{\omega^m}\le\frac{15(m+1)}{4^m}<\frac1{100}.
+\]
+
+\paragraph{Three windows.} Let $\rho=\lfloor D/6\rfloor$ and let $J_2,J_{\rm mid},J_1$ be the integer intervals of radius $\rho$ centred at the integers nearest to $\mu_2$, $(\mu_1+\mu_2)/2$ and $\mu_1$. Their centres are at least $D/2-1>2\rho$ apart, so the intervals are disjoint and ordered. An integer outside $J_i$ ($i=1,2$) is at distance at least $\rho+\tfrac12\ge D/6-\tfrac12\ge D/7$ from $\mu_i$. An integer in $J_{\rm mid}$ is at distance at least $D/2-\tfrac12-\rho\ge D/3-\tfrac12\ge 2D/7$ from both means. These steps use $D\ge21$. By Chebyshev's inequality,
+\[
+\sum_{J_1}\ge1-\frac{49}{K}-\frac1{100}>0.68,\qquad
+\sum_{J_2}\ge\frac45\Bigl(1-\frac{49}{K}\Bigr)-\frac1{100}>0.54,\qquad
+\sum_{J_{\rm mid}}\le\frac{2\cdot 49/4}{K}+\frac1{100}<0.17 .
+\]
+By Lemma~\ref{lem:window}, the tilted sequence is not unimodal. This proves Theorem~\ref{thm:main}(ii). \qed
+
+\begin{proof}[Proof of Corollary~\ref{cor:thresholds}, lower halves and part (c)]
+At $z=1$, $H=p(p+1)^2$, which gives the lower half of (a). At $z=1/p$, $H=4p^2$; a non-unimodal tilt is not log-concave by Lemma~\ref{lem:tilt}, which gives the lower half of (b). For (c), let $p_0=\lfloor(n/2^{22})^{1/3}\rfloor\ge1$. Then $2^{20}p_0(p_0+1)^2\le2^{22}p_0^3\le n$, so (a) gives a failing base at $p_0$ and $U(n)\ge p_0+1>(n/2^{22})^{1/3}$. With $P=\lceil(n/4)^{1/3}\rceil$ we have $4p(p+1)^2\ge n$ for all $p\ge P$, so $U(n)\le P$. The bounds for $L(n)$ follow in the same way from (b), using $p_0=\lfloor(n/2^{22})^{1/2}\rfloor$ and $16p^2\ge n$ for $p\ge\lceil\sqrt n/4\rceil$.
+\end{proof}
+
+\section{Many separated peaks}\label{sec:peaks}
+
+This section proves Corollary~\ref{cor:peaks}. It uses the same mixture idea with $\ell$ components at activity $z=1$, where $a=p+1$ and $h=1/(p+1)$.
+
+\begin{proof}[Proof of Corollary~\ref{cor:peaks}]
+Fix $m\ge1$ and let the base be the join of $\ell$ parts indexed by $j=0,\dots,\ell-1$. Part $j$ consists of $2jm$ disjoint copies of $K_a$ and $(\ell-1-j)m$ disjoint copies of $K_{3a}$. At $t(1)=1/a$ each part has partition function $2^{2jm}4^{(\ell-1-j)m}=4^{(\ell-1)m}$, and the base order is $n=\tfrac52a\ell(\ell-1)m$. By the join rule and \eqref{eq:corona}, after division by $B(1)4^{(\ell-1)m}$ the unweighted sequence becomes the sum of $\ell$ Bernoulli-sum laws plus a nonpositive correction of total mass $(\ell-1)4^{-(\ell-1)m}$. By \eqref{eq:succ} a copy of $K_a$ adds $h/2$ to the mean and a copy of $K_{3a}$ adds $3h/4$, so the law of part $j$ has mean
+\[
+\mu_j=nb+\frac{[3(\ell-1)+j]\,m}{4(p+1)},
+\]
+and consecutive means differ by $D=m/[4(p+1)]$. Each law is a sum of $n$ independent variables with values in $\{0,1\}$. By Hoeffding's inequality it places mass at least $1-2\exp(-D^2/(8n))$ within distance $D/4$ of its mean, so some coefficient within that distance of $\mu_j$ is at least $(1-2\exp(-D^2/(8n))-\ell 4^{-(\ell-1)m})/(D/2+1)$, which is at least a positive constant times $1/n$. The rank nearest the midpoint of $\mu_j$ and $\mu_{j+1}$ is at distance at least $D/2-1$ from every mean, so its coefficient is at most $2\ell\exp(-2(D/2-1)^2/n)$. For fixed $p$ and $\ell$, $D$ and $n$ are both proportional to $m$, so the ratio of a separating coefficient to the neighbouring peak coefficients is at most $\exp(-cn)$ for large $m$. Between consecutive separating ranks, and between the outer separating ranks and the ends of the sequence (where the coefficients are tiny), the maximum of the sequence is a local maximum. This gives $\ell$ local maxima.
+\end{proof}
+
+The argument of Proposition~\ref{prop:window} applies to any family of local maxima each separated from the next by a strictly smaller entry, so at $z=1$ there are at most about $n/[2(p+1)^2]$ such maxima. Letting $\ell$ grow with $m$ in this construction, the Hoeffding estimates remain effective as long as $D^2/n$, which is of order $m/[(p+1)^3\ell^2]$, exceeds a large multiple of $\log\ell$; heuristically this gives $\ell$ of order $n^{1/4}/(p+1)$ up to logarithmic factors, but we do not claim it as a theorem. The true maximum number of peaks is open.
+
+\section{Exact computations}\label{sec:computations}
+
+This section reports exact integer computations made by the accompanying scripts. They illustrate the theorems but are not used in the proofs.
+
+\paragraph{An explicit two-peak example.} Take $p=2$, so $a=3$ at $z=1$, and let the base be the join of $6144K_3$ and $3072K_9$, a graph on $46{,}080$ vertices. By \eqref{eq:phase} with $s=0$,
+\[
+I(G\circ K_2;x)=(1+2x)^{39936}(1+5x)^{6144}+(1+2x)^{43008}(1+11x)^{3072}-(1+2x)^{46080},
+\]
+and both main terms take the same value at $x=1$. Exact integer expansion shows that the only strict local maxima are at $31{,}500$ and $31{,}733$, the only strict local minimum is at $31{,}616$, and no two consecutive coefficients are equal. Figure~\ref{fig:example} shows the two humps. The same check confirms two further members of this family, listed in the output file \texttt{results/verification.json}: $p=1$ with $2048$ copies of $K_2$ and $1024$ of $K_6$ ($n=10{,}240$, valley at $5{,}568$), and $p=2$ at $z=1/2$ with $4096K_4$ and $2048K_{12}$ ($n=40{,}960$, valley at $21{,}376$).
+
+\begin{figure}[ht]\centering
+\includegraphics[width=.91\textwidth]{figures/occupancy.pdf}
+\caption{Size distribution of a uniformly random independent set in the $138{,}240$-vertex corona of the example. The two broken traces show the contributions of the two join parts. Their sum exceeds the solid trace by the contribution of the independent sets that use no base vertex, which both parts count.}\label{fig:example}
+\end{figure}
+
+\paragraph{Smaller witnesses.} The construction in Section~\ref{sec:lower} is designed for a clean proof, not for small size. To see where unimodality fails in practice we screened the family
+\[
+G=\bigl(uK_\alpha\bigr)\vee\bigl(vK_\beta\sqcup wK_{\beta+1}\bigr)
+\]
+at $z=1$, choosing $v,w$ to balance the two partition functions, and confirmed every reported witness by exact integer expansion. The screening is not exhaustive, so the table gives upper bounds on the least failing order within this family, not the least failing base order overall.
+
+\begin{center}
+\begin{tabular}{@{}rrrrrrr@{}}
+\toprule
+$p$ & $H(p,1)$ & base $(\alpha,u;\beta,v;\beta+1,w)$ & $n$ & $n/H$ & strict maxima & strict minima\\
+\midrule
+$1$ & $4$ & $(1,606;\ 9,18;\ 10,120)$ & $1{,}968$ & $492$ & $1{,}059,\ 1{,}066$ & $1{,}065$\\
+$2$ & $18$ & $(1,2048;\ 12,1;\ 13,351)$ & $6{,}623$ & $368$ & $4{,}544,\ 4{,}555$ & $4{,}546$\\
+$3$ & $48$ & $(1,4620;\ 16,10;\ 17,612)$ & $15{,}184$ & $316$ & $11{,}560,\ 11{,}576$ & $11{,}564$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+In every witness found, the first part consists of isolated vertices ($\alpha=1$), as in Baker's example. For $p=1$ the $1{,}968$-vertex base gives a leaf corona on $3{,}936$ vertices that is not unimodal. It is slightly smaller than Baker's $4{,}074$-vertex example \cite{baker}, whose base $588K_1\vee(39K_{11}\sqcup85K_{12})$ we also reproduce (valley at $1{,}095$). In all cases the observed ratio $n/H$ lies far below the constant $2^{20}$ of Theorem~\ref{thm:main}(ii) and far above the upper-bound constant of Corollary~\ref{cor:thresholds}(a), which is $4$ at $z=1$.
+
+\paragraph{Small graphs.} For all labelled graphs on one to five vertices and $p=1,2,3$ ($3{,}297$ cases) the scripts verify identity \eqref{eq:F} against direct fibre completion and all inequalities of Lemma~\ref{lem:F} in exact rational arithmetic.
+
+\section{Fixed bases, a translation identity, and open problems}\label{sec:scope}
+
+This section places the worst-case thresholds next to what is known for individual bases and lists open questions.
+
+The exponents $1/3$ and $1/2$ describe the worst case over all bases of a given order. A fixed base can behave much better: if $I(G;x)$ is log-concave, then $I(G\circ K_p;x)$ is log-concave for every $p$ \cite{zhu}, and every forest base gives strictly log-concave coronas for all $p\ge1$ \cite{forest}.
+
+A translation identity explains why, for a fixed base, larger cliques can only help. Put $Q_G(y)=y^nI(G;1/y)$. By \eqref{eq:corona},
+\[
+x^n I(G\circ K_p;1/x)=Q_G(x+p),
+\]
+so the coefficients of $G\circ K_p$, read in reverse order, are those of $Q_G(x+p)$. Brenti's lemma, in the form stated by Zhu \cite[Lemma~3.2 of the arXiv version]{zhu}, says that if a polynomial with nonnegative coefficients and no internal zeros is log-concave, then so is every translate $P(x+r)$ by a positive integer $r$. Applied to $P(x)=Q_G(x+p)$, it shows that once $G\circ K_p$ is log-concave, so is $G\circ K_{p'}$ for every $p'>p$. By Corollary~\ref{cor:thresholds}(b), or by \cite[Corollary~3.10]{lc}, this happens for every base once $p$ is large enough. For unimodality we know no such monotonicity in $p$, which is why $U(n)$ was defined through all $p\ge P$.
+
+\paragraph{Open problems.}
+\begin{enumerate}
+\item Determine the leading constants: the limits of $U(n)/n^{1/3}$ and $L(n)/n^{1/2}$, or at least of the critical ratio $n/H(p,z)$, if they exist. The present gap is between $1+1/p$ and $2^{20}$ (and, at $z=1$, between $4$ and the smallest observed values, about $300$ to $510$).
+\item Find the least base order at which unimodality fails for each $p$, starting with leaf coronas ($p=1$).
+\item Determine the maximum number of peaks of a clique corona sequence, which is unbounded for fixed $p$ (Corollary~\ref{cor:peaks}) and at most of order $n/(p+1)^2$ at $z=1$ (Proposition~\ref{prop:window}).
+\item Extend the thresholds to clique coronas with private cliques of different sizes, the setting of \cite[Corollary~3.12]{lc}, and to other subclasses of $\mathbf W_p$ named in Problem~4.1 of \cite{lc}.
+\end{enumerate}
+
+\paragraph{Data and code.} The script \texttt{code/verify.py} reproduces every number in Section~\ref{sec:computations} in exact integer or rational arithmetic, using only the Python standard library, and writes \texttt{results/verification.json}. The script \texttt{code/screen.py} is the floating-point screening that found the witnesses in the table; it is not needed to check them. The script \texttt{code/figure.py} redraws Figure~\ref{fig:example}.
+
+\paragraph{AI-use statement.} This manuscript was prepared with substantial assistance from AI systems, which proposed and checked arguments, wrote the verification code, and drafted the text. It has had internal AI-assisted review and computational checks only, not external peer review.
+
+\begin{thebibliography}{99}
+\bibitem{baker} L. Baker (2026, July). Levit--Mandrescu counterexample. Non-archival public post announcing the base $E_{588}\vee(39K_{11}\sqcup85K_{12})$ and its independence polynomial. \url{https://www.linkedin.com/posts/tesuji_levit-mandrescu-counterexample-activity-7487528446403768320-b1pc}
+\bibitem{cutler} J. Cutler and L. Pebody (2017). Maximal-clique partitions and the Roller Coaster Conjecture. \emph{Journal of Combinatorial Theory, Series A}, 145, 25--35. \url{https://doi.org/10.1016/j.jcta.2016.06.019}. Preprint: arXiv:1412.4595.
+\bibitem{lc} D. T. Hoang, V. E. Levit, E. Mandrescu and M. H. Pham (2026). Log-concavity of the independence polynomials of $\mathbf W_p$ graphs. \emph{Discrete Mathematics}, 349(8), 115109. \url{https://doi.org/10.1016/j.disc.2026.115109}. Quoted from arXiv:2409.00827v2.
+\bibitem{unim} D. T. Hoang, V. E. Levit, E. Mandrescu and M. H. Pham (2026). Unimodality of the independence polynomial of clique corona graphs. \emph{Ars Mathematica Contemporanea}, accepted manuscript. \url{https://doi.org/10.26493/1855-3974.3383.3c7}
+\bibitem{forest} V. E. Levit (2026). Variance bounds and strict log-concavity for forest coronas. arXiv:2610.41102.
+\bibitem{survey} V. E. Levit and E. Mandrescu (2017). On clique corona graphs -- a short survey. \emph{Matem\'atica Contempor\^anea}, 45, 68--76. \url{https://doi.org/10.21711/231766362017/rmc458}
+\bibitem{prism} Metriq PRISM Laboratory (2026). A weighted Roller-Coaster theorem for $\mathbf W_p$ graphs. Preprint MF-PRISM-MATH-2026-11, version 1.1. \url{https://prism.metriq.org/papers/math-2026-11/}
+\bibitem{pereyra} K. Pereyra (2026). The 2-quasi-regularizability conjecture and independence polynomials of $\mathbf W_p$ graphs. arXiv:2605.14076.
+\bibitem{zhu} B.-X. Zhu (2016). Clique cover products and unimodality of independence polynomials. \emph{Discrete Applied Mathematics}, 206, 172--180. \url{https://doi.org/10.1016/j.dam.2016.01.030}. Preprint: arXiv:1309.7673.
+\end{thebibliography}
+\end{document}

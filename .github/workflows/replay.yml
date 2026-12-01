@@ -1,0 +1,67 @@
+# SPDX-License-Identifier: MIT
+name: Replay
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+env:
+  PYTHONDONTWRITEBYTECODE: "1"
+jobs:
+  replay:
+    name: Manifest; verify.py under python -O in a fresh copy; JSON comparison
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Check MANIFEST.sha256
+        run: sha256sum -c MANIFEST.sha256
+      - name: Run in a fresh copy and compare with the shipped output
+        run: |
+          set -e
+          D="$RUNNER_TEMP/pkg"; mkdir -p "$D/results"; cp -R code tools "$D/"; cd "$D"
+          python3 -I -c 'import sys; print("interpreter", sys.version)'
+          python3 -I -B -O code/verify.py --output results/verification.json
+          # Interpreter/environment and timing fields excluded (verify.py writes none); everything else exact.
+          python3 -I -B -O tools/compare_outputs.py "$GITHUB_WORKSPACE/results/verification.json" results/verification.json
+          if cmp -s "$GITHUB_WORKSPACE/results/verification.json" results/verification.json; then echo "verification.json: byte-identical"; else echo "verification.json: equal under the policy, not byte-identical"; fi
+      - name: Working tree unchanged
+        run: test -z "$(git status --porcelain)"
+  negative-controls:
+    name: Negative controls (every perturbation exceeds every tolerance in use; all comparisons are exact)
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Comparator rejects changed outputs and ignores only interpreter/environment and timing fields
+        run: |
+          set -e
+          D="$RUNNER_TEMP/cmp"; mkdir -p "$D"; cp tools/compare_outputs.py results/verification.json "$D/"; cd "$D"
+          # (a) valley index 31616 -> 31617 (an integer change; integers are compared exactly)
+          sed 's/^    31616$/    31617/' verification.json > bad1.json
+          # (b) K_lower changed in the sixth significant digit (relative 6e-6; no float tolerance is used)
+          sed 's/"K_lower": 163.11182222222223/"K_lower": 163.11282222222223/' verification.json > bad2.json
+          ! cmp -s bad1.json verification.json; ! cmp -s bad2.json verification.json
+          if python3 -I -B -O compare_outputs.py verification.json bad1.json; then echo "comparator accepted a changed integer"; exit 1; fi
+          if python3 -I -B -O compare_outputs.py verification.json bad2.json; then echo "comparator accepted a changed float"; exit 1; fi
+          # (c) an added interpreter field and an added timing field are ignored
+          sed 's/^ "status": "PASS"$/ "status": "PASS", "interpreter": "x", "elapsed_s": 1.5/' verification.json > env.json
+          ! cmp -s env.json verification.json
+          python3 -I -B -O compare_outputs.py verification.json env.json
+          echo "comparator controls fired"
+      - name: verify.py rejects a false expected valley under python -O
+        run: |
+          set -e
+          D="$RUNNER_TEMP/neg"; mkdir -p "$D/results"; cp -R code "$D/"; cd "$D"
+          sed -i "s/main_example\['strict_minima'\] == \[31616\]/main_example['strict_minima'] == [31617]/" code/verify.py
+          ! cmp -s code/verify.py "$GITHUB_WORKSPACE/code/verify.py"
+          if python3 -I -B -O code/verify.py --output results/verification.json > neg.out 2>&1; then echo "verify.py accepted a false valley"; exit 1; fi
+          grep -q "FAIL (1 failures)" neg.out
+          grep -q "Section 6 example shape" results/verification.json
+          python3 -I -B -O "$GITHUB_WORKSPACE/tools/compare_outputs.py" "$GITHUB_WORKSPACE/results/verification.json" results/verification.json && { echo "comparator accepted the failing run"; exit 1; } || true
+          echo "verify.py: false valley rejected (exit 1)"

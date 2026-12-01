@@ -1,0 +1,283 @@
+{
+ "schemaVersion": "1.0",
+ "provenance": "Compiled 1 December 2026 for 0.1.0-candidate from the dated searches and source reading of the internal AI-assisted review (25 November 2026), refs.bib, PRIOR_ART.md, REVIEW_SUMMARY.md and the paper (Sections 1 and 7). It records scrutiny performed, not historical priority.",
+ "contributionMap": [
+  {
+   "claim": "If n <= (1+1/p)H(p,z), H = p^2(1+pz)^2/(pz), every tilted clique corona sequence is unimodal; at z = 1 unimodal for all bases if 4p(p+1)^2 >= n; log-concave for all bases if 16p(p+1)(n+1) >= n^2",
+   "unit": "statement",
+   "paperLocation": "Theorem 1(i), Corollary 2(a,b), Section 3",
+   "searches": [
+    {
+     "date": "2026-11-25",
+     "corpus": "arXiv API (title/abstract), Semantic Scholar citations, general web search, the Evidence Press release list",
+     "query": "\"clique corona\"; corona AND \"independence polynomial\"; \"leaf corona\"; \"Levit-Mandrescu\"; \"independence polynomial\" AND log-concav; W_p OR well-covered AND unimodal; citations of Hoang et al. (AMC) and arXiv:2409.00827"
+    },
+    {
+     "date": "2026-11-25",
+     "corpus": "the cited works, read: Hoang-Levit-Mandrescu-Pham (both papers); Levit-Mandrescu survey; Baker post; Zhu; Cutler-Pebody; Levit (forest coronas); Pereyra; Metriq PRISM",
+     "query": "AMC Cor 3.6, Thm 4.2(iii)-(v); DM Cor 3.10, Problem 4.1; survey Thm 3.1(iii), Conj 3.3; Zhu arXiv Lemma 3.2; PRISM Cor 5.1, 5.3"
+    }
+   ],
+   "closestPriorWork": "Hoang et al.: (p+1)(p+2) >= n+1 (p >= 2) and p >= n^2/(4(n+1))",
+   "verdict": "partially-known-cited",
+   "verdictNote": "sharpens the known sufficient conditions from p of order n^(1/2) and n to n^(1/3) and n^(1/2)"
+  },
+  {
+   "claim": "If n >= 2^20 H(p,z), some connected cograph base gives a non-unimodal tilted sequence; hence U(n) = Theta(n^(1/3)) and L(n) = Theta(n^(1/2))",
+   "unit": "statement",
+   "paperLocation": "Theorem 1(ii), Corollary 2, Section 4",
+   "searches": [
+    {
+     "date": "2026-11-25",
+     "corpus": "arXiv API (title/abstract), Semantic Scholar citations, general web search, the Evidence Press release list",
+     "query": "\"clique corona\"; corona AND \"independence polynomial\"; \"leaf corona\"; \"Levit-Mandrescu\"; \"independence polynomial\" AND log-concav; W_p OR well-covered AND unimodal; citations of Hoang et al. (AMC) and arXiv:2409.00827"
+    },
+    {
+     "date": "2026-11-25",
+     "corpus": "the cited works, read: Hoang-Levit-Mandrescu-Pham (both papers); Levit-Mandrescu survey; Baker post; Zhu; Cutler-Pebody; Levit (forest coronas); Pereyra; Metriq PRISM",
+     "query": "AMC Cor 3.6, Thm 4.2(iii)-(v); DM Cor 3.10, Problem 4.1; survey Thm 3.1(iii), Conj 3.3; Zhu arXiv Lemma 3.2; PRISM Cor 5.1, 5.3"
+    }
+   ],
+   "closestPriorWork": "Baker's p = 1 counterexample (single example, same join-of-clique-unions device)",
+   "verdict": "new-in-bounded-search",
+   "verdictNote": "no uniform-in-base threshold orders for clique coronas were found; the device follows Baker, as credited"
+  },
+  {
+   "claim": "Second-difference bound for averages of hereditary-family weights over random k-sets: ratio F_k F_{k+2}/F_{k+1}^2 <= 1 + 1/(4p(p+1))",
+   "unit": "statement",
+   "paperLocation": "Lemma 7",
+   "searches": [
+    {
+     "date": "2026-11-25",
+     "corpus": "arXiv API (title/abstract), Semantic Scholar citations, general web search, the Evidence Press release list",
+     "query": "\"clique corona\"; corona AND \"independence polynomial\"; \"leaf corona\"; \"Levit-Mandrescu\"; \"independence polynomial\" AND log-concav; W_p OR well-covered AND unimodal; citations of Hoang et al. (AMC) and arXiv:2409.00827"
+    },
+    {
+     "date": "2026-11-25",
+     "corpus": "the cited works, read: Hoang-Levit-Mandrescu-Pham (both papers); Levit-Mandrescu survey; Baker post; Zhu; Cutler-Pebody; Levit (forest coronas); Pereyra; Metriq PRISM",
+     "query": "AMC Cor 3.6, Thm 4.2(iii)-(v); DM Cor 3.10, Problem 4.1; survey Thm 3.1(iii), Conj 3.3; Zhu arXiv Lemma 3.2; PRISM Cor 5.1, 5.3"
+    }
+   ],
+   "closestPriorWork": "first-difference bound = Hoang et al. Theorem 4.2(iii); monotone F_k standard for W_p graphs",
+   "verdict": "new-in-bounded-search",
+   "verdictNote": "the first-difference part is credited; the second-difference part was not found"
+  },
+  {
+   "claim": "All strict peaks lie in a window of length (n+1)bh/p + 1, so at most p(n+1)/(2H) + 3/2 peaks; for fixed p unboundedly many separated peaks",
+   "unit": "statement",
+   "paperLocation": "Proposition 3, Corollary 4, Section 5",
+   "searches": [
+    {
+     "date": "2026-11-25",
+     "corpus": "arXiv API (title/abstract), Semantic Scholar citations, general web search, the Evidence Press release list",
+     "query": "\"clique corona\"; corona AND \"independence polynomial\"; \"leaf corona\"; \"Levit-Mandrescu\"; \"independence polynomial\" AND log-concav; W_p OR well-covered AND unimodal; citations of Hoang et al. (AMC) and arXiv:2409.00827"
+    },
+    {
+     "date": "2026-11-25",
+     "corpus": "the cited works, read: Hoang-Levit-Mandrescu-Pham (both papers); Levit-Mandrescu survey; Baker post; Zhu; Cutler-Pebody; Levit (forest coronas); Pereyra; Metriq PRISM",
+     "query": "AMC Cor 3.6, Thm 4.2(iii)-(v); DM Cor 3.10, Problem 4.1; survey Thm 3.1(iii), Conj 3.3; Zhu arXiv Lemma 3.2; PRISM Cor 5.1, 5.3"
+    }
+   ],
+   "closestPriorWork": "Hoang et al. Theorem 4.2(iv) monotone segments (z = 1); PRISM Corollaries 5.1, 5.3 (free order)",
+   "verdict": "partially-known-cited",
+   "verdictNote": "window equivalent at z = 1 to Theorem 4.2(iv), as stated; peak count with fixed order new in the searches"
+  },
+  {
+   "claim": "Exact witnesses: p = 1 base 1,968 (leaf corona 3,936 vertices, not unimodal), p = 2 base 6,623, p = 3 base 15,184; explicit two-peak example on 46,080 base vertices",
+   "unit": "statement",
+   "paperLocation": "Section 6",
+   "searches": [
+    {
+     "date": "2026-11-25",
+     "corpus": "arXiv API (title/abstract), Semantic Scholar citations, general web search, the Evidence Press release list",
+     "query": "\"clique corona\"; corona AND \"independence polynomial\"; \"leaf corona\"; \"Levit-Mandrescu\"; \"independence polynomial\" AND log-concav; W_p OR well-covered AND unimodal; citations of Hoang et al. (AMC) and arXiv:2409.00827"
+    },
+    {
+     "date": "2026-11-25",
+     "corpus": "the cited works, read: Hoang-Levit-Mandrescu-Pham (both papers); Levit-Mandrescu survey; Baker post; Zhu; Cutler-Pebody; Levit (forest coronas); Pereyra; Metriq PRISM",
+     "query": "AMC Cor 3.6, Thm 4.2(iii)-(v); DM Cor 3.10, Problem 4.1; survey Thm 3.1(iii), Conj 3.3; Zhu arXiv Lemma 3.2; PRISM Cor 5.1, 5.3"
+    }
+   ],
+   "closestPriorWork": "Baker: 4,074-vertex leaf corona",
+   "verdict": "partially-known-cited",
+   "verdictNote": "slightly smaller explicit example; not claimed minimal"
+  },
+  {
+   "claim": "Method: write s_k as a binomial factor times an average over random k-sets and bound the curvature of the average; for lower bounds, mix two Bernoulli-sum laws via a join of clique unions with equal partition functions and different mean occupancies",
+   "unit": "method",
+   "paperLocation": "Sections 2-4",
+   "searches": [
+    {
+     "date": "2026-11-25",
+     "corpus": "arXiv API (title/abstract), Semantic Scholar citations, general web search, the Evidence Press release list",
+     "query": "\"clique corona\"; corona AND \"independence polynomial\"; \"leaf corona\"; \"Levit-Mandrescu\"; \"independence polynomial\" AND log-concav; W_p OR well-covered AND unimodal; citations of Hoang et al. (AMC) and arXiv:2409.00827"
+    },
+    {
+     "date": "2026-11-25",
+     "corpus": "the cited works, read: Hoang-Levit-Mandrescu-Pham (both papers); Levit-Mandrescu survey; Baker post; Zhu; Cutler-Pebody; Levit (forest coronas); Pereyra; Metriq PRISM",
+     "query": "AMC Cor 3.6, Thm 4.2(iii)-(v); DM Cor 3.10, Problem 4.1; survey Thm 3.1(iii), Conj 3.3; Zhu arXiv Lemma 3.2; PRISM Cor 5.1, 5.3"
+    }
+   ],
+   "closestPriorWork": "averaging identity: Hoang et al. Cor 3.6; mixture device: Baker",
+   "verdict": "partially-known-cited",
+   "verdictNote": "the curvature comparison was not found in the searches; the mixture device is credited to Baker"
+  }
+ ],
+ "sourcesReadInFull": [
+  {
+   "citation": "Hoang, D. T., Levit, V. E., Mandrescu, E. and Pham, M. H., Unimodality of the independence polynomial of clique corona graphs, Ars Math. Contemp. (2026)",
+   "usedFor": "bounds sharpened; Cor 3.6, Thm 4.2",
+   "readWhat": "accepted manuscript",
+   "evidenceLocator": "https://doi.org/10.26493/1855-3974.3383.3c7",
+   "date": "2026-11-25"
+  },
+  {
+   "citation": "Hoang, D. T., Levit, V. E., Mandrescu, E. and Pham, M. H., Log-concavity of the independence polynomials of W_p graphs, Discrete Math. 349 (2026) 115109",
+   "usedFor": "Cor 3.10, Problem 4.1",
+   "readWhat": "arXiv:2409.00827v2",
+   "evidenceLocator": "https://doi.org/10.1016/j.disc.2026.115109",
+   "date": "2026-11-25"
+  },
+  {
+   "citation": "Levit, V. E. and Mandrescu, E., On clique corona graphs - a short survey, Mat. Contemp. 45 (2017) 68-76",
+   "usedFor": "corona formula, Conjecture 3.3",
+   "readWhat": "paper (archived copy)",
+   "evidenceLocator": "https://doi.org/10.21711/231766362017/rmc458",
+   "date": "2026-11-25"
+  },
+  {
+   "citation": "Baker, L., Levit-Mandrescu counterexample, public post (July 2026)",
+   "usedFor": "p = 1 counterexample, reproduced",
+   "readWhat": "post",
+   "evidenceLocator": "https://www.linkedin.com/posts/tesuji_levit-mandrescu-counterexample-activity-7487528446403768320-b1pc",
+   "date": "2026-11-25"
+  },
+  {
+   "citation": "Zhu, B.-X., Clique cover products and unimodality of independence polynomials, Discrete Appl. Math. 206 (2016) 172-180",
+   "usedFor": "Brenti lemma, corona log-concavity",
+   "readWhat": "arXiv:1309.7673v1",
+   "evidenceLocator": "https://doi.org/10.1016/j.dam.2016.01.030",
+   "date": "2026-11-25"
+  },
+  {
+   "citation": "Cutler, J. and Pebody, L., Maximal-clique partitions and the Roller Coaster Conjecture, JCTA 145 (2017) 25-35",
+   "usedFor": "context (free order)",
+   "readWhat": "arXiv:1412.4595v1",
+   "evidenceLocator": "https://doi.org/10.1016/j.jcta.2016.06.019",
+   "date": "2026-11-25"
+  },
+  {
+   "citation": "Levit, V. E., Variance bounds and strict log-concavity for forest coronas, arXiv:2610.41102",
+   "usedFor": "fixed-base context",
+   "readWhat": "Section 1, Theorem 4.3",
+   "evidenceLocator": "https://arxiv.org/abs/2610.41102",
+   "date": "2026-11-25"
+  },
+  {
+   "citation": "Pereyra, K., The 2-quasi-regularizability conjecture and independence polynomials of W_p graphs, arXiv:2605.14076",
+   "usedFor": "context",
+   "readWhat": "Sections 1, 3, 6",
+   "evidenceLocator": "https://arxiv.org/abs/2605.14076",
+   "date": "2026-11-25"
+  },
+  {
+   "citation": "Metriq PRISM Laboratory, A weighted Roller-Coaster theorem for W_p graphs, MF-PRISM-MATH-2026-11 v1.1",
+   "usedFor": "contrast (free order)",
+   "readWhat": "preprint",
+   "evidenceLocator": "https://prism.metriq.org/papers/math-2026-11/",
+   "date": "2026-11-25"
+  }
+ ],
+ "limitationTriage": [
+  {
+   "limitation": "Constants far from tight (n/H between 1+1/p and 2^20)",
+   "closingQuestion": "What are the limits of U(n)/n^(1/3), L(n)/n^(1/2)?",
+   "triedOrSearched": "lower constant improved from 2^30 to 2^20 in the revision; failures observed near 300-510 H",
+   "estimatedCost": "weeks",
+   "cheap": false,
+   "decision": "OPEN",
+   "reasonOpen": "Open problem 1 in Section 7",
+   "whyNotClosedNow": "Open problem 1 in Section 7"
+  },
+  {
+   "limitation": "Least failing base order unknown",
+   "closingQuestion": "What is the least failing order for each p?",
+   "triedOrSearched": "screened two-part join family, non-exhaustive",
+   "estimatedCost": "new research",
+   "cheap": false,
+   "decision": "OPEN",
+   "reasonOpen": "Open problem 2 in Section 7",
+   "whyNotClosedNow": "Open problem 2 in Section 7"
+  },
+  {
+   "limitation": "Maximum number of peaks",
+   "closingQuestion": "How many peaks can a corona sequence have?",
+   "triedOrSearched": "upper order n/(p+1)^2 at z = 1 proved; lower growth heuristic only",
+   "estimatedCost": "new research",
+   "cheap": false,
+   "decision": "OPEN",
+   "reasonOpen": "Open problem 3 in Section 7",
+   "whyNotClosedNow": "Open problem 3 in Section 7"
+  },
+  {
+   "limitation": "Equal clique sizes only",
+   "closingQuestion": "Do the thresholds extend to private cliques of different sizes?",
+   "triedOrSearched": "stated as open",
+   "estimatedCost": "new research",
+   "cheap": false,
+   "decision": "OPEN",
+   "reasonOpen": "Open problem 4 in Section 7",
+   "whyNotClosedNow": "Open problem 4 in Section 7"
+  },
+  {
+   "limitation": "A translation remark relied on a source whose argument was not checked",
+   "closingQuestion": "Can it rest on a read source?",
+   "triedOrSearched": "replaced by Brenti's lemma as stated by Zhu",
+   "estimatedCost": "none",
+   "cheap": true,
+   "decision": "CLOSED",
+   "reasonOpen": "",
+   "whyNotClosedNow": ""
+  },
+  {
+   "limitation": "Scripts must fail under python -O",
+   "closingQuestion": "Do the checks survive optimisation?",
+   "triedOrSearched": "explicit check() with exit status 1; negative control under -O exits 1",
+   "estimatedCost": "hours",
+   "cheap": true,
+   "decision": "CLOSED",
+   "reasonOpen": "",
+   "whyNotClosedNow": ""
+  },
+  {
+   "limitation": "Literature search of limited scope",
+   "closingQuestion": "Would a wider search change attribution?",
+   "triedOrSearched": "arXiv, Semantic Scholar citations and web searched; all cited works read",
+   "estimatedCost": "library time",
+   "cheap": false,
+   "decision": "OPEN",
+   "reasonOpen": "priority claimed only within the searches",
+   "whyNotClosedNow": "priority claimed only within the searches"
+  }
+ ],
+ "extensionScout": {
+  "by": "the internal review and the lead",
+  "date": "2026-11-25",
+  "proposals": [
+   "sharper lower-bound constant",
+   "peak window at every activity",
+   "explicit small witnesses",
+   "Berry-Esseen constant",
+   "heterogeneous clique sizes",
+   "two-sided peak count"
+  ],
+  "actions": [
+   "done: 2^30 to 2^20, Corollary 2(c)",
+   "done: Proposition 3",
+   "done: Section 6 table",
+   "not attempted: multi-day job",
+   "not attempted: open problem 4",
+   "not attempted: open problem 3"
+  ]
+ }
+}

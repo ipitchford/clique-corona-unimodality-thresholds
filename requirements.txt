@@ -1,0 +1,6 @@
+# code/verify.py: Python 3.10+ standard library only
+# code/screen.py (optional screening):
+numpy==2.3.5
+scipy==1.17.0
+# code/figure.py (optional figure):
+matplotlib==3.10.8

@@ -1,0 +1,15 @@
+Environment for clique-corona-unimodality-thresholds 0.1.0-candidate
+
+code/verify.py: Python 3.10 or later, standard library only (argparse, json, sys, fractions, itertools, math).
+  All checks use integers and fractions.Fraction. The four values in results/verification.json "constants" are
+  float() renderings of exact rationals (IEEE-754 correctly rounded, identical on every platform).
+code/screen.py (optional): numpy==2.3.5, scipy==1.17.0 (floating-point screening; not needed to check any witness).
+code/figure.py (optional): matplotlib==3.10.8; imports verify from code/, so run it without -I.
+
+Release replay (1 December 2026, macOS, Apple silicon): uv-managed CPython 3.12.11 and CPython 3.14.7, interpreter
+version printed inside each run (`uv run --no-project --python 3.12|3.14 python -I -B -O code/verify.py`).
+Continuous integration: GitHub Actions ubuntu-latest, actions/setup-python 3.12.
+
+Comparison policy (tools/compare_outputs.py): interpreter/environment and timing fields are excluded (keys starting
+with interpreter, python, platform, environment, timing, elapsed, runtime or seconds; verify.py writes none).
+Everything else is compared exactly; no numerical tolerance is used anywhere.

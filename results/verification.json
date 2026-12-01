@@ -1,0 +1,136 @@
+{
+ "small_graph_cases": 3297,
+ "two_arm_examples": [
+  {
+   "p": 1,
+   "a": 2,
+   "m": 1024,
+   "z": "1",
+   "base_order": 10240,
+   "corona_order": 20480,
+   "strict_maxima": [
+    5510,
+    5626
+   ],
+   "strict_minima": [
+    5568
+   ],
+   "equal_neighbours": []
+  },
+  {
+   "p": 2,
+   "a": 3,
+   "m": 3072,
+   "z": "1",
+   "base_order": 46080,
+   "corona_order": 138240,
+   "strict_maxima": [
+    31500,
+    31733
+   ],
+   "strict_minima": [
+    31616
+   ],
+   "equal_neighbours": []
+  },
+  {
+   "p": 2,
+   "a": 4,
+   "m": 2048,
+   "z": "1/2",
+   "base_order": 40960,
+   "corona_order": 122880,
+   "strict_maxima": [
+    21261,
+    21491
+   ],
+   "strict_minima": [
+    21376
+   ],
+   "equal_neighbours": []
+  }
+ ],
+ "baker": {
+  "p": 1,
+  "base_order": 2037,
+  "corona_order": 4074,
+  "strict_maxima": [
+   1086,
+   1101
+  ],
+  "strict_minima": [
+   1095
+  ],
+  "equal_neighbours": []
+ },
+ "witnesses": [
+  {
+   "p": 1,
+   "alpha": 1,
+   "u": 606,
+   "beta": 9,
+   "v": 18,
+   "w": 120,
+   "base_order": 1968,
+   "corona_order": 3936,
+   "H": 4,
+   "n_over_H": 492.0,
+   "strict_maxima": [
+    1059,
+    1066
+   ],
+   "strict_minima": [
+    1065
+   ],
+   "equal_neighbours": []
+  },
+  {
+   "p": 2,
+   "alpha": 1,
+   "u": 2048,
+   "beta": 12,
+   "v": 1,
+   "w": 351,
+   "base_order": 6623,
+   "corona_order": 19869,
+   "H": 18,
+   "n_over_H": 367.9,
+   "strict_maxima": [
+    4544,
+    4555
+   ],
+   "strict_minima": [
+    4546
+   ],
+   "equal_neighbours": []
+  },
+  {
+   "p": 3,
+   "alpha": 1,
+   "u": 4620,
+   "beta": 16,
+   "v": 10,
+   "w": 612,
+   "base_order": 15184,
+   "corona_order": 60736,
+   "H": 48,
+   "n_over_H": 316.3,
+   "strict_maxima": [
+    11560,
+    11576
+   ],
+   "strict_minima": [
+    11564
+   ],
+   "equal_neighbours": []
+  }
+ ],
+ "constants": {
+  "K_lower": 163.11182222222223,
+  "J1_lower": 0.6895925903320312,
+  "J2_lower": 0.549674072265625,
+  "Jmid_upper": 0.16020370483398438
+ },
+ "failures": [],
+ "status": "PASS"
+}
